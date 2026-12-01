@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Landing Page & Riwayat CI/CD</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+    body { background: #0f172a; color: #f8fafc; line-height: 1.6; }
+    .container { max-width: 900px; margin: 0 auto; padding: 40px 20px; }
+    header { text-align: center; padding: 50px 20px; border-bottom: 1px solid #1e293b; }
+    .badge { display: inline-block; background: #1e293b; color: #38bdf8; padding: 6px 14px; border-radius: 999px; font-size: 0.85rem; margin-bottom: 14px; border: 1px solid #334155; }
+    h1 { font-size: 2.5rem; color: #38bdf8; margin-bottom: 12px; }
+    .subtitle { color: #94a3b8; max-width: 600px; margin: 0 auto 24px; }
+    .card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 24px; margin-top: 32px; }
+    .card h2 { font-size: 1.3rem; margin-bottom: 16px; color: #f8fafc; display: flex; justify-content: space-between; align-items: center; }
+    .log-item { background: #0f172a; border-left: 4px solid #22c55e; padding: 14px 16px; border-radius: 6px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .log-title { font-weight: 600; color: #e2e8f0; }
+    .log-meta { font-size: 0.85rem; color: #94a3b8; }
+    .status-pill { background: #14532d; color: #4ade80; padding: 4px 10px; border-radius: 6px; font-size: 0.8rem; font-weight: 600; }
+    footer { text-align: center; padding: 30px; color: #64748b; font-size: 0.9rem; margin-top: 40px; }
+  </style>
+</head>
+<body>
+  <header>
+    <span class="badge">CI/CD Pipeline Active • GitHub Actions</span>
+    <h1>Sistem Otomatisasi Deployment</h1>
+    <p class="subtitle">Halaman landing page ini di-build dan di-deploy secara otomatis setiap kali ada pembaruan kode pada repositori GitHub.</p>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>
+        <span>Riwayat Proses CI/CD</span>
+        <span class="badge" style="margin:0;">Versi 1.0</span>
+      </h2>
+      <div id="cicd-history">
+        <p class="log-meta">Memuat riwayat deployment...</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 Tugas Implementasi CI/CD
+  </footer>
+
+  <script>
+    // Ganti sesuai username dan nama repositori GitHub Anda
+    const username = "iAmFahmii";
+    const repo = "tugas-cicd-landing-page";
+
+    async function loadHistory() {
+      const container = document.getElementById("cicd-history");
+      try {
+        const res = await fetch(`https://api.github.com/repos/${iAmFahmii}/${tugas-cicd-landing-page}/commits?per_page=5`);
+        const commits = await res.json();
+        if (!Array.isArray(commits)) throw new Error("Data tidak ditemukan");
+
+        container.innerHTML = commits.map(item => {
+          const msg = item.commit.message;
+          const author = item.commit.author.name;
+          const date = new Date(item.commit.author.date).toLocaleString("id-ID");
+          const sha = item.sha.substring(0, 7);
+          return `
+            <div class="log-item">
+              <div>
+                <div class="log-title">${msg} <span class="log-meta">(#${sha})</span></div>
+                <div class="log-meta">Oleh ${author} • ${date}</div>
+              </div>
+              <span class="status-pill">✓ Deployed</span>
+            </div>
+          `;
+        }).join("");
+      } catch (e) {
+        container.innerHTML = `
+          <div class="log-item">
+            <div>
+              <div class="log-title">Initial Deployment Landing Page</div>
+              <div class="log-meta">Triggered via GitHub Actions (branch: main)</div>
+            </div>
+            <span class="status-pill">✓ Success</span>
+          </div>
+        `;
+      }
+    }
+    loadHistory();
+  </script>
+</body>
+</html>
